@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 — Halaman Tidak Ditemukan | KUBIKA</title>
+  <meta name="description" content="Halaman yang Anda cari tidak ditemukan di website resmi KUBIKA."/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+  body { background: var(--navy); color: var(--white); min-height: 100svh; display: flex; flex-direction: column; }
+  .notfound-wrap {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 120px 24px 80px; text-align: center;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .nf-box { max-width: 520px; }
+  .nf-cube {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    width: 72px; height: 72px; margin: 0 auto 28px;
+    transform: rotate(-8deg);
+  }
+  .nf-cube div { border-radius: 4px; }
+  .nf-code {
+    font-family: 'Manrope', sans-serif; font-size: clamp(4rem, 10vw, 6.5rem);
+    font-weight: 900; line-height: 1; letter-spacing: -3px; color: var(--yellow);
+    margin-bottom: 12px;
+  }
+  .nf-box h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: 12px; }
+  .nf-box p  { color: rgba(247, 247, 242, 0.68); margin-bottom: 30px; }
+  .nf-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-light" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-cube" aria-hidden="true">
+      <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+      <span class="lc4"></span><span class="lc5"></span><span class="lc6"></span>
+      <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+    </div>
+    KUBIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="learning.html">Learning</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-nav">Get In Touch</a>
+  <button class="hamburger" id="ham" aria-label="Buka menu navigasi" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="team.html">Team</a>
+  <a href="projects.html">Projects</a>
+  <a href="learning.html">Learning</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main class="notfound-wrap">
+  <div class="nf-box">
+    <div class="nf-cube" aria-hidden="true">
+      <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+      <div style="background:var(--blue)"></div><div style="background:rgba(255,255,255,.2)"></div><div style="background:var(--cyan)"></div>
+      <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div>
+    </div>
+    <div class="nf-code">404</div>
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p>Sepertinya tautan yang Anda tuju belum tersedia atau alamat URL salah. Mari kembali ke halaman utama KUBIKA.</p>
+    <div class="nf-actions">
+      <a href="index.html" class="btn-primary">Kembali ke Home</a>
+      <a href="team.html" class="btn-outline">Lihat Tim KUBIKA</a>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

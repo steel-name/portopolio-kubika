@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning — KUBIKA</title>
+  <meta name="description" content="Ruang belajar tim KUBIKA: learning tracks, mini projects, dan dokumentasi sesi sharing knowledge."/>
+  <meta property="og:title" content="Learning — KUBIKA"/>
+  <meta property="og:description" content="Dokumentasi proses belajar dan pengembangan kemampuan tim KUBIKA."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+  body { background: var(--bg); }
+  .tracks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 36px; }
+  .track-card {
+    background: #FAFAF8; border: 1px solid var(--light); border-radius: 14px;
+    padding: 28px; position: relative; overflow: hidden;
+    transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+  }
+  .track-card:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(16, 26, 53, 0.08); }
+  .track-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .track-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .track-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; }
+  .track-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+  .track-card p  { font-size: 0.875rem; color: var(--gray); line-height: 1.65; margin-bottom: 18px; }
+  .track-topics { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .track-topics li { font-size: 0.85rem; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .track-topics li::before { content: '▪'; color: var(--blue); font-size: 1rem; }
+
+  .sharing-section { background: var(--bg); }
+  .sharing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .log-card {
+    background: var(--white); border: 1px solid var(--light); border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .log-date { font-size: 0.72rem; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.08em; }
+  .log-card h4 { font-size: 1.02rem; font-weight: 800; }
+  .log-card p  { font-size: 0.84rem; color: var(--gray); line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    .tracks-grid, .sharing-grid { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<nav class="navbar navbar-light" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-cube" aria-hidden="true">
+      <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+      <span class="lc4"></span><span class="lc5"></span><span class="lc6"></span>
+      <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+    </div>
+    KUBIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="learning.html" class="active">Learning</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-nav">Get In Touch</a>
+  <button class="hamburger" id="ham" aria-label="Buka menu navigasi" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="team.html">Team</a>
+  <a href="projects.html">Projects</a>
+  <a href="learning.html" class="active">Learning</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-eyebrow">Learning &amp; Development</div>
+    <h1 class="page-title">Ruang Belajar KUBIKA</h1>
+    <p class="page-desc">Dokumentasi proses belajar tim, materi dasar yang dipelajari bersama, mini-project latihan, dan sesi sharing knowledge antaranggota.</p>
+  </div>
+  <div class="header-rubik" aria-hidden="true">
+    <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+    <div style="background:var(--blue)"></div><div style="background:rgba(247,247,242,.2)"></div><div style="background:var(--cyan)"></div>
+    <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    <div data-reveal>
+      <div class="section-label"><span class="bar"></span>Learning Tracks</div>
+      <h2 class="section-title">Fokus Pengembangan Kemampuan</h2>
+      <p class="section-desc">Disusun berdasarkan kebutuhan nyata anggota KUBIKA agar pemula bisa menyusul dan anggota menengah makin siap mengerjakan proyek tim.</p>
+    </div>
+
+    <div class="tracks-grid" data-stagger>
+      <div class="track-card">
+        <div class="track-bar" style="background:var(--blue)"></div>
+        <div class="track-head">
+          <span class="track-tag" style="background:rgba(37,99,235,.1);color:var(--blue)">Track 01 • Frontend</span>
+          <span style="font-size:0.78rem;color:var(--gray);font-weight:600;">Aktif</span>
+        </div>
+        <h3>HTML5, CSS3 &amp; Responsive Layout</h3>
+        <p>Membekali anggota pemula dengan struktur semantik, Flexbox, CSS Grid, dan dasar JavaScript DOM.</p>
+        <ul class="track-topics">
+          <li>Semantic HTML &amp; struktur halaman bersih</li>
+          <li>Layouting modern dengan Grid &amp; Flexbox</li>
+          <li>Mini-project: Halaman profil &amp; landing page sederhana</li>
+        </ul>
+      </div>
+
+      <div class="track-card">
+        <div class="track-bar" style="background:var(--green)"></div>
+        <div class="track-head">
+          <span class="track-tag" style="background:rgba(34,197,94,.12);color:#15803d">Track 02 • Backend</span>
+          <span style="font-size:0.78rem;color:var(--gray);font-weight:600;">Bertahap</span>
+        </div>
+        <h3>PHP, MySQL &amp; Laravel</h3>
+        <p>Pendampingan dari anggota yang sudah berpengalaman untuk memahami alur backend, CRUD, dan relasi database.</p>
+        <ul class="track-topics">
+          <li>Dasar PHP &amp; koneksi database MySQL</li>
+          <li>Routing, Controller, dan Blade di Laravel</li>
+          <li>Mini-project: Sistem pencatatan data sederhana</li>
+        </ul>
+      </div>
+
+      <div class="track-card">
+        <div class="track-bar" style="background:var(--cyan)"></div>
+        <div class="track-head">
+          <span class="track-tag" style="background:rgba(6,182,212,.12);color:#0e7490">Track 03 • UI/UX &amp; Media</span>
+          <span style="font-size:0.78rem;color:var(--gray);font-weight:600;">Aktif</span>
+        </div>
+        <h3>Figma, Canva &amp; Video Editing</h3>
+        <p>Merancang wireframe antarmuka, aset visual tim, dan dokumentasi video singkat untuk presentasi proyek.</p>
+        <ul class="track-topics">
+          <li>Dasar komponen &amp; wireframe di Figma</li>
+          <li>Konsistensi warna dan tipografi KUBIKA</li>
+          <li>Editing video pendek untuk showcase karya</li>
+        </ul>
+      </div>
+
+      <div class="track-card">
+        <div class="track-bar" style="background:var(--yellow)"></div>
+        <div class="track-head">
+          <span class="track-tag" style="background:rgba(250,204,21,.2);color:#a16207">Track 04 • Kolaborasi</span>
+          <span style="font-size:0.78rem;color:var(--gray);font-weight:600;">Wajib Tim</span>
+        </div>
+        <h3>Git, GitHub &amp; Dokumentasi</h3>
+        <p>Membiasakan alur kerja tim yang rapi menggunakan version control serta pencatatan dokumentasi proyek.</p>
+        <ul class="track-topics">
+          <li>Clone, branch, commit, dan pull request</li>
+          <li>Penulisan README dan catatan perubahan</li>
+          <li>Komunikasi tugas dan pembagian peran</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sharing-section section-pad">
+  <div class="container">
+    <div data-reveal>
+      <div class="section-label"><span class="bar"></span>Sharing &amp; Mini Projects</div>
+      <h2 class="section-title">Catatan Proses Belajar Tim</h2>
+    </div>
+    <div class="sharing-grid" data-stagger>
+      <div class="log-card">
+        <span class="log-date">Sharing Knowledge #1</span>
+        <h4>Pengenalan Git &amp; Alur Kerja Tim</h4>
+        <p>Membahas cara berkolaborasi di satu repositori tanpa saling menimpa kode, dipandu anggota yang sudah terbiasa dengan Git.</p>
+      </div>
+      <div class="log-card">
+        <span class="log-date">Mini Project Lab</span>
+        <h4>Membangun Website Resmi KUBIKA</h4>
+        <p>Latihan langsung menerapkan HTML, CSS responsif, dan JavaScript untuk memperkenalkan profil dan anggota KUBIKA.</p>
+      </div>
+      <div class="log-card">
+        <span class="log-date">Peer Review</span>
+        <h4>Dokumentasi &amp; Evaluasi Desain</h4>
+        <p>Saling memberi masukan terhadap tampilan antarmuka, keterbacaan teks, dan kelengkapan dokumentasi setiap halaman.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-cube" style="width:24px;height:24px;" aria-hidden="true">
+            <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+            <span class="lc4"></span><span style="background:rgba(247,247,242,.25)"></span><span class="lc6"></span>
+            <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+          </div>
+          KUBIKA
+        </div>
+        <p class="footer-tagline">Digital Development Team — Different Skills, One Creation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul></div>
+        <div class="footer-col"><h4>Work</h4><ul><li><a href="projects.html">Projects</a></li><li><a href="learning.html">Learning</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Instagram</a></li><li><a href="contact.html">GitHub</a></li><li><a href="contact.html">Email</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KUBIKA. All rights reserved.</span>
+      <span style="color:rgba(247,247,242,.3)">Different Skills, One Creation.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — KUBIKA</title>
+  <meta name="description" content="Kenali filosofi kubus Rubik, visi, misi, dan kapabilitas kolektif tim pengembangan digital KUBIKA."/>
+  <meta property="og:title" content="About — KUBIKA"/>
+  <meta property="og:description" content="Filosofi, visi, misi, dan kapabilitas kolektif tim KUBIKA."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+  .story-section { background: var(--white); }
+  .story-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 6vw, 80px); align-items: center;
+  }
+  .story-card {
+    background: var(--navy); color: var(--white);
+    border-radius: 16px; padding: clamp(28px, 4vw, 44px);
+    position: relative; overflow: hidden;
+  }
+  .story-rubik {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    width: 112px; height: 112px; margin-bottom: 24px;
+  }
+  .story-rubik div { border-radius: 5px; }
+  .story-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 10px; }
+  .story-card p  { font-size: 0.92rem; color: rgba(247, 247, 242, 0.72); line-height: 1.7; }
+
+  .vision-mission { background: var(--bg); }
+  .vm-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
+  .vision-box {
+    background: var(--navy); color: var(--white); border-radius: 16px;
+    padding: clamp(28px, 4vw, 40px);
+    border-top: 4px solid var(--yellow);
+  }
+  .vision-box blockquote {
+    font-family: 'Manrope', sans-serif; font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: 700; line-height: 1.5; margin-top: 12px;
+  }
+  .mission-list { display: flex; flex-direction: column; gap: 12px; }
+  .mission-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--white); border: 1px solid var(--light);
+    border-radius: 12px; padding: 18px 20px;
+    transition: transform 0.25s var(--ease-spring), border-color 0.2s;
+  }
+  .mission-row:hover { transform: translateX(6px); border-color: var(--blue); }
+  .m-num {
+    font-family: 'Manrope', sans-serif; font-weight: 900; font-size: 1.2rem;
+    color: var(--blue); min-width: 32px;
+  }
+  .m-text { font-size: 0.94rem; color: var(--navy); font-weight: 500; }
+
+  .personality-section { background: var(--white); }
+  .persona-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+  .persona-card {
+    background: #FAFAF8; border: 1px solid var(--light); border-radius: 14px;
+    padding: 26px 22px; border-top: 3px solid var(--blue);
+    transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+  }
+  .persona-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(16, 26, 53, 0.08); }
+  .persona-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+  .persona-card p  { font-size: 0.85rem; color: var(--gray); line-height: 1.65; }
+
+  .cap-summary { background: var(--navy); color: var(--white); }
+  .cap-summary .section-label { color: var(--cyan); }
+  .cap-summary .section-label .bar { background: var(--cyan); }
+  .cap-summary .section-title { color: var(--white); }
+  .cap-summary .section-desc  { color: rgba(247, 247, 242, 0.65); }
+  .cap-bars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
+  .cap-item {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px; padding: 20px 22px;
+  }
+  .cap-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+  .cap-name { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 0.98rem; }
+  .cap-note { font-size: 0.75rem; color: var(--cyan); font-weight: 600; }
+  .cap-track { height: 7px; background: rgba(255, 255, 255, 0.12); border-radius: 999px; overflow: hidden; }
+  .cap-fill { height: 100%; border-radius: 999px; }
+
+  @media (max-width: 960px) {
+    .story-grid, .vm-grid, .cap-bars { grid-template-columns: 1fr; }
+    .persona-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .persona-grid { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<nav class="navbar navbar-light" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-cube" aria-hidden="true">
+      <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+      <span class="lc4"></span><span class="lc5"></span><span class="lc6"></span>
+      <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+    </div>
+    KUBIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="learning.html">Learning</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-nav">Get In Touch</a>
+  <button class="hamburger" id="ham" aria-label="Buka menu navigasi" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html" class="active">About</a>
+  <a href="team.html">Team</a>
+  <a href="projects.html">Projects</a>
+  <a href="learning.html">Learning</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-eyebrow">About KUBIKA</div>
+    <h1 class="page-title">Different Skills, One Creation.</h1>
+    <p class="page-desc">Mengenal filosofi, visi, misi, dan karakter KUBIKA sebagai tim pengembangan digital mahasiswa yang bertumbuh melalui proyek nyata.</p>
+  </div>
+  <div class="header-rubik" aria-hidden="true">
+    <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+    <div style="background:var(--blue)"></div><div style="background:rgba(247,247,242,.2)"></div><div style="background:var(--cyan)"></div>
+    <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div>
+  </div>
+</header>
+
+<section class="story-section section-pad">
+  <div class="container story-grid">
+    <div data-reveal="left">
+      <div class="section-label"><span class="bar"></span>Filosofi Kami</div>
+      <h2 class="section-title">Satu kubus, sembilan sisi warna yang saling melengkapi</h2>
+      <p class="section-desc">KUBIKA terinspirasi dari kubus Rubik 3×3. Setiap warna melambangkan keahlian dan tingkat pengalaman yang berbeda—ada yang sudah mahir membangun aplikasi, ada yang kuat di desain, dokumentasi, maupun yang baru memulai langkah pertamanya di dunia digital.</p>
+      <p class="section-desc">Ketika disatukan dalam kolaborasi yang terarah, perbedaan tersebut membentuk satu karya utuh yang solid dan bermanfaat.</p>
+    </div>
+    <div class="story-card" data-reveal="right">
+      <div class="story-rubik" aria-hidden="true">
+        <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+        <div style="background:var(--blue)"></div><div style="background:var(--white)"></div><div style="background:var(--cyan)"></div>
+        <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div>
+      </div>
+      <h3>Ruang Belajar &amp; Berkarya</h3>
+      <p>Kami memposisikan KUBIKA sebagai tim kolaboratif yang terbuka, suportif, dan profesional—tempat di mana belajar teori langsung diuji lewat proyek nyata.</p>
+    </div>
+  </div>
+</section>
+
+<section class="vision-mission section-pad">
+  <div class="container vm-grid">
+    <div class="vision-box" data-reveal="left">
+      <div class="section-label" style="color:var(--cyan);margin-bottom:8px;"><span class="bar" style="background:var(--cyan)"></span>Visi KUBIKA</div>
+      <blockquote>“Menjadi tim yang terus belajar, berkembang, dan berkolaborasi dalam menciptakan karya digital yang berkualitas serta bermanfaat.”</blockquote>
+    </div>
+    <div data-reveal="right">
+      <div class="section-label"><span class="bar"></span>Misi Kami</div>
+      <div class="mission-list" data-stagger>
+        <div class="mission-row"><span class="m-num">01</span><span class="m-text">Belajar dan meningkatkan kemampuan melalui proyek nyata.</span></div>
+        <div class="mission-row"><span class="m-num">02</span><span class="m-text">Saling berbagi pengetahuan dan membantu anggota berkembang.</span></div>
+        <div class="mission-row"><span class="m-num">03</span><span class="m-text">Membangun portofolio sebagai bukti kemampuan dan pengalaman.</span></div>
+        <div class="mission-row"><span class="m-num">04</span><span class="m-text">Membiasakan diri bekerja secara profesional dan bertanggung jawab.</span></div>
+        <div class="mission-row"><span class="m-num">05</span><span class="m-text">Mengembangkan kemampuan menjadi peluang karier dan bisnis.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="personality-section section-pad">
+  <div class="container">
+    <div data-reveal>
+      <div class="section-label"><span class="bar"></span>Brand Personality</div>
+      <h2 class="section-title">Karakter Tim KUBIKA</h2>
+    </div>
+    <div class="persona-grid" data-stagger>
+      <div class="persona-card" style="border-top-color:var(--blue)">
+        <h3>Kreatif &amp; Profesional</h3>
+        <p>Menggabungkan ide segar mahasiswa dengan standar kerja yang rapi dan dapat diandalkan.</p>
+      </div>
+      <div class="persona-card" style="border-top-color:var(--green)">
+        <h3>Kolaboratif &amp; Terbuka</h3>
+        <p>Terbuka untuk diskusi, peer review, dan saling membantu antar anggota lintas kemampuan.</p>
+      </div>
+      <div class="persona-card" style="border-top-color:var(--cyan)">
+        <h3>Berorientasi Perkembangan</h3>
+        <p>Jujur terhadap level kemampuan saat ini dan fokus bertumbuh langkah demi langkah.</p>
+      </div>
+      <div class="persona-card" style="border-top-color:var(--red)">
+        <h3>Karakter Visual Kuat</h3>
+        <p>Memiliki identitas geometris modular yang bersih, tegas, dan tidak generik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cap-summary section-pad">
+  <div class="container">
+    <div data-reveal>
+      <div class="section-label"><span class="bar"></span>Kapabilitas Kolektif</div>
+      <h2 class="section-title">Peta Kemampuan Tim (Berdasarkan Data 20 Anggota)</h2>
+      <p class="section-desc">Kami menampilkan gambaran kemampuan secara jujur berdasarkan pendataan tim—mulai dari pemula hingga mahir.</p>
+    </div>
+    <div class="cap-bars" data-stagger>
+      <div class="cap-item">
+        <div class="cap-top"><span class="cap-name">Frontend (HTML, CSS, JS)</span><span class="cap-note">3 Mahir • 3 Menengah • 7 Pemula</span></div>
+        <div class="cap-track"><div class="cap-fill" style="width:78%;background:var(--green)"></div></div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-top"><span class="cap-name">Backend (PHP &amp; Laravel)</span><span class="cap-note">1 Mahir • 4 Menengah • 5 Pemula</span></div>
+        <div class="cap-track"><div class="cap-fill" style="width:62%;background:var(--blue)"></div></div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-top"><span class="cap-name">Database (MySQL)</span><span class="cap-note">6 Menengah • 4 Pemula</span></div>
+        <div class="cap-track"><div class="cap-fill" style="width:58%;background:var(--cyan)"></div></div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-top"><span class="cap-name">Git &amp; GitHub</span><span class="cap-note">6 Menengah • 4 Pemula</span></div>
+        <div class="cap-track"><div class="cap-fill" style="width:60%;background:var(--yellow)"></div></div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-top"><span class="cap-name">UI/UX &amp; Graphic Design</span><span class="cap-note">Figma, Canva, Desain Antarmuka</span></div>
+        <div class="cap-track"><div class="cap-fill" style="width:64%;background:var(--cyan)"></div></div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-top"><span class="cap-name">Video Editing &amp; Dokumentasi</span><span class="cap-note">CapCut, Premiere, AE, Copywriting</span></div>
+        <div class="cap-track"><div class="cap-fill" style="width:55%;background:var(--red)"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-cube" style="width:24px;height:24px;" aria-hidden="true">
+            <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+            <span class="lc4"></span><span style="background:rgba(247,247,242,.25)"></span><span class="lc6"></span>
+            <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+          </div>
+          KUBIKA
+        </div>
+        <p class="footer-tagline">Digital Development Team — Different Skills, One Creation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul></div>
+        <div class="footer-col"><h4>Work</h4><ul><li><a href="projects.html">Projects</a></li><li><a href="learning.html">Learning</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Instagram</a></li><li><a href="contact.html">GitHub</a></li><li><a href="contact.html">Email</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KUBIKA. All rights reserved.</span>
+      <span style="color:rgba(247,247,242,.3)">Different Skills, One Creation.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

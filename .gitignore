@@ -1,0 +1,11 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Unused leftover template assets (not used by KUBIKA site)
+assets/img/
+assets/styles.css
+assets/script.js
+components/

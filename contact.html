@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — KUBIKA</title>
+  <meta name="description" content="Hubungi tim pengembang digital KUBIKA untuk kolaborasi proyek dan sharing knowledge."/>
+  <meta property="og:title" content="Contact — KUBIKA"/>
+  <meta property="og:description" content="Kanal komunikasi dan formulir kontak tim KUBIKA."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+  body { background: var(--bg); }
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: clamp(28px, 5vw, 64px); align-items: start;
+  }
+  .channel-list { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .channel-card {
+    background: var(--white); border: 1px solid var(--light); border-radius: 12px;
+    padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    transition: transform 0.2s var(--ease-spring), border-color 0.2s;
+  }
+  .channel-card:hover { transform: translateX(4px); border-color: var(--blue); }
+  .channel-left { display: flex; align-items: center; gap: 14px; }
+  .ch-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+  }
+  .ch-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); }
+  .ch-val   { font-size: 0.95rem; font-weight: 700; color: var(--navy); word-break: break-word; }
+  .copy-btn {
+    padding: 6px 12px; border-radius: 6px; border: 1px solid var(--light);
+    background: var(--bg); color: var(--navy); font-size: 0.75rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s; flex-shrink: 0;
+  }
+  .copy-btn:hover { background: var(--navy); color: var(--white); }
+
+  .form-card {
+    background: var(--white); border: 1px solid var(--light); border-radius: 16px;
+    padding: clamp(24px, 4vw, 36px);
+  }
+  .form-card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+  .form-sub { font-size: 0.875rem; color: var(--gray); margin-bottom: 22px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+  .form-control {
+    width: 100%; padding: 11px 14px; border-radius: 8px;
+    border: 1.5px solid var(--light); background: #FAFAF8;
+    font-family: inherit; font-size: 0.92rem; color: var(--navy);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .form-control:focus { outline: none; border-color: var(--blue); background: var(--white); }
+  textarea.form-control { min-height: 120px; resize: vertical; }
+  .form-feedback {
+    margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 600; display: none;
+  }
+  .form-feedback.ok { display: block; background: rgba(34, 197, 94, 0.14); color: #15803d; }
+
+  @media (max-width: 900px) {
+    .contact-layout { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<nav class="navbar navbar-light" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-cube" aria-hidden="true">
+      <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+      <span class="lc4"></span><span class="lc5"></span><span class="lc6"></span>
+      <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+    </div>
+    KUBIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="learning.html">Learning</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-nav">Get In Touch</a>
+  <button class="hamburger" id="ham" aria-label="Buka menu navigasi" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="team.html">Team</a>
+  <a href="projects.html">Projects</a>
+  <a href="learning.html">Learning</a>
+  <a href="contact.html" class="active">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-eyebrow">Contact</div>
+    <h1 class="page-title">Terhubung dengan KUBIKA</h1>
+    <p class="page-desc">Terbuka untuk diskusi proyek, kolaborasi belajar, maupun kesempatan pengembangan digital bersama.</p>
+  </div>
+  <div class="header-rubik" aria-hidden="true">
+    <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+    <div style="background:var(--blue)"></div><div style="background:rgba(247,247,242,.2)"></div><div style="background:var(--cyan)"></div>
+    <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div>
+  </div>
+</header>
+
+<main class="section-pad">
+  <div class="container contact-layout">
+    <div data-reveal="left">
+      <div class="section-label"><span class="bar"></span>Kanal Komunikasi</div>
+      <h2 class="section-title">Hubungi Tim Kami</h2>
+      <p class="section-desc">Informasi di bawah menggunakan placeholder resmi yang dapat diperbarui tim KUBIKA kapan saja.</p>
+
+      <div class="channel-list">
+        <div class="channel-card">
+          <div class="channel-left">
+            <div class="ch-icon" style="background:rgba(37,99,235,.1);color:var(--blue)"><i data-lucide="mail"></i></div>
+            <div><div class="ch-label">Email (Placeholder)</div><div class="ch-val">Belum dibuat — Segera Hadir</div></div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:600;color:var(--gray);">Segera Hadir</span>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-left">
+            <div class="ch-icon" style="background:rgba(239,68,68,.1);color:var(--red)"><i class="bi bi-instagram" aria-hidden="true"></i></div>
+            <div><div class="ch-label">Instagram (Placeholder)</div><div class="ch-val">Belum dibuat — Segera Hadir</div></div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:600;color:var(--gray);">Segera Hadir</span>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-left">
+            <div class="ch-icon" style="background:rgba(23,23,23,.08);color:var(--black)"><i class="bi bi-github" aria-hidden="true"></i></div>
+            <div><div class="ch-label">GitHub (Placeholder)</div><div class="ch-val">Belum dibuat — Segera Hadir</div></div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:600;color:var(--gray);">Segera Hadir</span>
+        </div>
+
+        <div class="channel-card">
+          <div class="channel-left">
+            <div class="ch-icon" style="background:rgba(34,197,94,.12);color:#15803d"><i data-lucide="message-circle"></i></div>
+            <div><div class="ch-label">WhatsApp (Placeholder)</div><div class="ch-val">Belum dibuat — Segera Hadir</div></div>
+          </div>
+          <span style="font-size:0.75rem;font-weight:600;color:var(--gray);">Segera Hadir</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" data-reveal="right">
+      <h3>Kirim Pesan</h3>
+      <p class="form-sub">Isi formulir ini untuk menyusun draf pesan kolaborasi (simulasi frontend statis).</p>
+      <form id="contact-form">
+        <div class="form-group">
+          <label for="c-name">Nama Lengkap</label>
+          <input type="text" id="c-name" class="form-control" placeholder="Nama Anda" required/>
+        </div>
+        <div class="form-group">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" class="form-control" placeholder="nama@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="c-msg">Pesan</label>
+          <textarea id="c-msg" class="form-control" placeholder="Ceritakan kebutuhan proyek atau ajakan kolaborasi..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Siapkan Pesan</button>
+        <div class="form-feedback" id="form-feedback"></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-cube" style="width:24px;height:24px;" aria-hidden="true">
+            <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+            <span class="lc4"></span><span style="background:rgba(247,247,242,.25)"></span><span class="lc6"></span>
+            <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+          </div>
+          KUBIKA
+        </div>
+        <p class="footer-tagline">Digital Development Team — Different Skills, One Creation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul></div>
+        <div class="footer-col"><h4>Work</h4><ul><li><a href="projects.html">Projects</a></li><li><a href="learning.html">Learning</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Instagram</a></li><li><a href="contact.html">GitHub</a></li><li><a href="contact.html">Email</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KUBIKA. All rights reserved.</span>
+      <span style="color:rgba(247,247,242,.3)">Different Skills, One Creation.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const text = btn.dataset.copy;
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+    const orig = btn.textContent;
+    btn.textContent = 'Tersalin ✓';
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+});
+
+document.getElementById('contact-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('c-name').value.trim();
+  const fb = document.getElementById('form-feedback');
+  fb.className = 'form-feedback ok';
+  fb.textContent = `Terima kasih, ${name}! Draf pesan sudah tercatat di tampilan ini. Kanal kontak resmi KUBIKA akan segera aktif.`;
+  e.target.reset();
+});
+</script>
+</body>
+</html>

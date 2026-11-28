@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — KUBIKA</title>
+  <meta name="description" content="Showcase proyek dan karya digital tim KUBIKA mulai dari Web App, IoT, hingga desain antarmuka."/>
+  <meta property="og:title" content="Projects — KUBIKA"/>
+  <meta property="og:description" content="Kumpulan karya dan eksplorasi proyek digital tim KUBIKA."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+  body { background: var(--bg); }
+  .proj-filter-bar {
+    background: var(--bg);
+    border-bottom: 1px solid var(--light);
+    padding: 16px clamp(20px, 6vw, 80px);
+    position: sticky; top: 68px; z-index: 100;
+  }
+  .proj-filter-inner {
+    max-width: var(--container); margin: 0 auto;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .pf-btn {
+    padding: 7px 16px; border-radius: 999px;
+    font-size: 0.8125rem; font-weight: 600;
+    border: 1.5px solid var(--light); background: var(--white); color: var(--gray);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .pf-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .pf-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  .editorial-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px;
+  }
+  .p-card {
+    grid-column: span 6;
+    background: #FAFAF8; border: 1px solid var(--light);
+    border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, border-color 0.3s;
+  }
+  .p-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(16, 26, 53, 0.1); border-color: transparent; }
+  .p-card.wide { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .p-card.third { grid-column: span 4; }
+  .p-thumb {
+    min-height: 190px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding: 24px;
+  }
+  .p-card.wide .p-thumb { min-height: 270px; }
+  .p-mosaic {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    width: 78px; height: 78px;
+    transition: transform 0.5s var(--ease-spring);
+  }
+  .p-card:hover .p-mosaic { transform: rotate(12deg) scale(1.08); }
+  .p-mosaic div { border-radius: 4px; }
+  .p-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+  .p-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .p-cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); }
+  .p-status { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; }
+  .st-done { background: rgba(34, 197, 94, 0.14); color: #15803d; }
+  .st-prog { background: rgba(250, 204, 21, 0.2); color: #a16207; }
+  .st-plan { background: rgba(107, 114, 128, 0.12); color: #374151; }
+
+  .p-body h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+  .p-body p  { font-size: 0.875rem; color: var(--gray); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+  .p-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .p-tag  { font-size: 0.68rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: rgba(37, 99, 235, 0.08); color: var(--blue); }
+  .p-footer {
+    padding-top: 14px; border-top: 1px solid var(--light);
+    font-size: 0.78rem; color: var(--gray); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  @media (max-width: 980px) {
+    .p-card.wide { grid-template-columns: 1fr; }
+    .p-card.third { grid-column: span 6; }
+  }
+  @media (max-width: 680px) {
+    .p-card, .p-card.third, .p-card.wide { grid-column: span 12; }
+  }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<nav class="navbar navbar-light" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-cube" aria-hidden="true">
+      <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+      <span class="lc4"></span><span class="lc5"></span><span class="lc6"></span>
+      <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+    </div>
+    KUBIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="learning.html">Learning</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-nav">Get In Touch</a>
+  <button class="hamburger" id="ham" aria-label="Buka menu navigasi" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="team.html">Team</a>
+  <a href="projects.html" class="active">Projects</a>
+  <a href="learning.html">Learning</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-eyebrow">Project Showcase</div>
+    <h1 class="page-title">Karya &amp; Eksplorasi Tim</h1>
+    <p class="page-desc">Kumpulan proyek yang pernah dikerjakan anggota KUBIKA serta inisiatif kolaborasi tim yang sedang berjalan maupun direncanakan.</p>
+  </div>
+  <div class="header-rubik" aria-hidden="true">
+    <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+    <div style="background:var(--blue)"></div><div style="background:rgba(247,247,242,.2)"></div><div style="background:var(--cyan)"></div>
+    <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--red)"></div>
+  </div>
+</header>
+
+<div class="proj-filter-bar">
+  <div class="proj-filter-inner">
+    <button class="pf-btn active" data-cat="all">Semua</button>
+    <button class="pf-btn" data-cat="web">Web App</button>
+    <button class="pf-btn" data-cat="iot">IoT &amp; Sistem</button>
+    <button class="pf-btn" data-cat="design">Design &amp; Media</button>
+    <button class="pf-btn" data-cat="placeholder">Rencana Tim (Placeholder)</button>
+  </div>
+</div>
+
+<main class="section-pad">
+  <div class="container">
+    <div class="editorial-grid" id="proj-grid">
+
+      <article class="p-card wide" data-cat="web">
+        <div class="p-thumb" style="background:#151F3A;">
+          <div class="p-mosaic" aria-hidden="true">
+            <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--blue)"></div><div style="background:rgba(255,255,255,.2)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">Web App • E-Commerce</span><span class="p-status st-done">Completed (Pengalaman Anggota)</span></div>
+          <h3>Web Makanan + Midtrans</h3>
+          <p>Aplikasi pemesanan makanan online yang terintegrasi dengan payment gateway Midtrans. Mencakup manajemen menu, keranjang belanja, dan status transaksi.</p>
+          <div class="p-tags"><span class="p-tag">Laravel</span><span class="p-tag">PHP</span><span class="p-tag">MySQL</span><span class="p-tag">Midtrans</span></div>
+          <div class="p-footer"><span>Kontributor: Robi Permana A.</span><span>Repo/Demo: Tersedia atas permintaan</span></div>
+        </div>
+      </article>
+
+      <article class="p-card" data-cat="iot">
+        <div class="p-thumb" style="background:#0F2A4A;">
+          <div class="p-mosaic" aria-hidden="true">
+            <div style="background:var(--cyan)"></div><div style="background:var(--blue)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--blue)"></div><div style="background:rgba(255,255,255,.2)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--blue)"></div><div style="background:var(--cyan)"></div><div style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">IoT &amp; Sistem</span><span class="p-status st-done">Completed (Pengalaman Anggota)</span></div>
+          <h3>Smart Parking IoT</h3>
+          <p>Sistem pemantauan lahan parkir berbasis sensor IoT dengan antarmuka web real-time untuk mengecek ketersediaan slot parkir.</p>
+          <div class="p-tags"><span class="p-tag">IoT</span><span class="p-tag">HTML/CSS/JS</span><span class="p-tag">Laravel</span></div>
+          <div class="p-footer"><span>Kontributor: Andira Althaf A.</span><span>Repo/Demo: Arsip Anggota</span></div>
+        </div>
+      </article>
+
+      <article class="p-card" data-cat="web">
+        <div class="p-thumb" style="background:#0F2D1A;">
+          <div class="p-mosaic" aria-hidden="true">
+            <div style="background:var(--green)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:rgba(255,255,255,.2)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--yellow)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">Web App</span><span class="p-status st-done">Completed (Pengalaman Anggota)</span></div>
+          <h3>Web Sewa Mobil</h3>
+          <p>Platform penyewaan kendaraan dengan katalog unit, informasi tarif, dan alur pemesanan berbasis web.</p>
+          <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">PHP</span><span class="p-tag">MySQL</span></div>
+          <div class="p-footer"><span>Kontributor: Amelia Agustina</span><span>Repo/Demo: Arsip Anggota</span></div>
+        </div>
+      </article>
+
+      <article class="p-card third" data-cat="web">
+        <div class="p-thumb" style="background:#1F2937;">
+          <div class="p-mosaic" style="width:62px;height:62px;" aria-hidden="true">
+            <div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--red)"></div>
+            <div style="background:var(--green)"></div><div style="background:var(--white)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--red)"></div><div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">Edukasi</span><span class="p-status st-done">Completed</span></div>
+          <h3>e-Rapor &amp; e-Learning</h3>
+          <p>Aplikasi pengelolaan nilai rapor digital dan platform pembelajaran daring untuk lingkungan pendidikan.</p>
+          <div class="p-tags"><span class="p-tag">Laravel</span><span class="p-tag">HTML</span><span class="p-tag">Database</span></div>
+          <div class="p-footer"><span>Kontributor: Biran Ramadhan</span></div>
+        </div>
+      </article>
+
+      <article class="p-card third" data-cat="design">
+        <div class="p-thumb" style="background:#271B36;">
+          <div class="p-mosaic" style="width:62px;height:62px;" aria-hidden="true">
+            <div style="background:var(--cyan)"></div><div style="background:var(--red)"></div><div style="background:var(--yellow)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:var(--white)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--red)"></div><div style="background:var(--cyan)"></div><div style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">Design &amp; Media</span><span class="p-status st-done">Completed</span></div>
+          <h3>Lomba Web Design &amp; Animasi</h3>
+          <p>Eksplorasi desain antarmuka kompetisi web serta produksi animasi digital menggunakan tools desain dan motion.</p>
+          <div class="p-tags"><span class="p-tag">Figma</span><span class="p-tag">After Effects</span><span class="p-tag">UI Design</span></div>
+          <div class="p-footer"><span>Kontributor: Jenar, Andira Althaf A.</span></div>
+        </div>
+      </article>
+
+      <article class="p-card third" data-cat="placeholder">
+        <div class="p-thumb" style="background:#101A35;">
+          <div class="p-mosaic" style="width:62px;height:62px;" aria-hidden="true">
+            <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--blue)"></div><div style="background:var(--cyan)"></div><div style="background:var(--red)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">KUBIKA Official</span><span class="p-status st-prog">In Progress</span></div>
+          <h3>Website Portofolio Resmi KUBIKA</h3>
+          <p>Proyek kolaborasi perdana seluruh tim KUBIKA untuk membangun identitas digital, direktori anggota, dan ruang dokumentasi belajar.</p>
+          <div class="p-tags"><span class="p-tag">HTML5</span><span class="p-tag">CSS3</span><span class="p-tag">JavaScript</span></div>
+          <div class="p-footer"><span>Tim KUBIKA (20 Anggota)</span></div>
+        </div>
+      </article>
+
+      <article class="p-card wide" data-cat="placeholder">
+        <div class="p-thumb" style="background:#1E293B;">
+          <div class="p-mosaic" aria-hidden="true">
+            <div style="background:rgba(255,255,255,.2)"></div><div style="background:var(--cyan)"></div><div style="background:rgba(255,255,255,.2)"></div>
+            <div style="background:var(--blue)"></div><div style="background:var(--yellow)"></div><div style="background:var(--blue)"></div>
+            <div style="background:rgba(255,255,255,.2)"></div><div style="background:var(--green)"></div><div style="background:rgba(255,255,255,.2)"></div>
+          </div>
+        </div>
+        <div class="p-body">
+          <div class="p-meta"><span class="p-cat">Upcoming Project (Placeholder)</span><span class="p-status st-plan">Planned</span></div>
+          <h3>Proyek Kolaborasi KUBIKA Selanjutnya</h3>
+          <p>Slot ini disiapkan untuk proyek bersama berikutnya (aplikasi web/produk digital) yang akan dikerjakan secara tim dengan pembagian peran frontend, backend, UI/UX, dan dokumentasi.</p>
+          <div class="p-tags"><span class="p-tag">Placeholder</span><span class="p-tag">Open for Collaboration</span></div>
+          <div class="p-footer"><span>Status: Tahap Perencanaan</span><span>Demo &amp; Repo akan ditambahkan saat rilis</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-cube" style="width:24px;height:24px;" aria-hidden="true">
+            <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+            <span class="lc4"></span><span style="background:rgba(247,247,242,.25)"></span><span class="lc6"></span>
+            <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+          </div>
+          KUBIKA
+        </div>
+        <p class="footer-tagline">Digital Development Team — Different Skills, One Creation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li></ul></div>
+        <div class="footer-col"><h4>Work</h4><ul><li><a href="projects.html">Projects</a></li><li><a href="learning.html">Learning</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Instagram</a></li><li><a href="contact.html">GitHub</a></li><li><a href="contact.html">Email</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KUBIKA. All rights reserved.</span>
+      <span style="color:rgba(247,247,242,.3)">Different Skills, One Creation.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.querySelectorAll('.pf-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#proj-grid .p-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KUBIKA — Digital Development Team</title>
+  <meta name="description" content="KUBIKA adalah tim pengembangan digital mahasiswa — Different Skills, One Creation. Belajar bersama, membangun proyek nyata, dan berkembang."/>
+  <meta property="og:title" content="KUBIKA — Digital Development Team"/>
+  <meta property="og:description" content="Different Skills, One Creation. Website resmi tim pengembang digital KUBIKA."/>
+  <meta property="og:type" content="website"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+  /* ══════════════════════════════════════════════
+     INDEX-SPECIFIC SECTIONS & ANIMATIONS
+  ══════════════════════════════════════════════ */
+  .hero {
+    min-height: 100svh;
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    padding: 88px clamp(20px, 6vw, 80px) 64px;
+    gap: clamp(32px, 5vw, 64px);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner-grid {
+    display: contents;
+  }
+  .hero-mesh {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 75% 48%, rgba(37, 99, 235, 0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 55% at 15% 85%, rgba(6, 182, 212, 0.12) 0%, transparent 60%);
+  }
+  .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .particle {
+    position: absolute; border-radius: 2px;
+    animation: float-particle linear infinite;
+    opacity: 0;
+  }
+  @keyframes float-particle {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    6%   { opacity: 0.7; }
+    94%  { opacity: 0.35; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+    max-width: 620px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 24px;
+    opacity: 0; animation: fade-up 0.6s var(--ease-out) 0.15s forwards;
+  }
+  .eyebrow-line { width: 28px; height: 1.5px; background: var(--cyan); }
+  .eyebrow-dot  {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: 0.6; } }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    font-weight: 900; color: var(--white);
+    letter-spacing: -1.8px; line-height: 1.07;
+    margin-bottom: 24px;
+    opacity: 0; animation: fade-up 0.7s var(--ease-out) 0.3s forwards;
+  }
+  .hero-title .accent { color: var(--yellow); position: relative; display: inline-block; }
+  .hero-title .accent::after {
+    content: ''; position: absolute; bottom: 2px; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--yellow), var(--cyan));
+    border-radius: 2px;
+    animation: underline-grow 0.9s var(--ease-out) 0.95s both;
+  }
+  @keyframes underline-grow { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); } }
+
+  .hero-desc {
+    font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+    color: rgba(247, 247, 242, 0.68);
+    max-width: 480px; line-height: 1.8; margin-bottom: 36px;
+    opacity: 0; animation: fade-up 0.7s var(--ease-out) 0.45s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: fade-up 0.7s var(--ease-out) 0.6s forwards;
+  }
+  .hero-stats {
+    display: flex; gap: clamp(24px, 4vw, 48px); flex-wrap: wrap;
+    margin-top: 52px; padding-top: 28px;
+    border-top: 1px solid rgba(247, 247, 242, 0.12);
+    opacity: 0; animation: fade-up 0.7s var(--ease-out) 0.75s forwards;
+  }
+  .stat-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    font-weight: 900; color: var(--white); letter-spacing: -1px;
+  }
+  .stat-label { font-size: 0.8125rem; color: rgba(247, 247, 242, 0.48); margin-top: 2px; }
+
+  /* 3D Rubik Cube */
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    min-height: 360px;
+    opacity: 0; animation: fade-in 0.8s var(--ease-out) 0.5s forwards;
+  }
+  .scene {
+    width: 220px; height: 220px;
+    perspective: 750px;
+    cursor: grab;
+  }
+  .scene:active { cursor: grabbing; }
+  .rubik-3d {
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(30deg);
+    animation: spin-rubik 18s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes spin-rubik {
+    0%   { transform: rotateX(-20deg) rotateY(30deg); }
+    25%  { transform: rotateX(12deg)  rotateY(130deg); }
+    50%  { transform: rotateX(-24deg) rotateY(220deg); }
+    75%  { transform: rotateX(16deg)  rotateY(305deg); }
+    100% { transform: rotateX(-20deg) rotateY(390deg); }
+  }
+  .face {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: 5px; padding: 5px; border-radius: 8px;
+    backface-visibility: hidden;
+    background: #141e3b;
+  }
+  .face .cell { border-radius: 4px; }
+  .f-front  { transform: translateZ(110px); }
+  .f-back   { transform: rotateY(180deg) translateZ(110px); }
+  .f-left   { transform: rotateY(-90deg) translateZ(110px); }
+  .f-right  { transform: rotateY(90deg)  translateZ(110px); }
+  .f-top    { transform: rotateX(90deg)  translateZ(110px); }
+  .f-bottom { transform: rotateX(-90deg) translateZ(110px); }
+
+  .orbit {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    animation: rotate-orbit linear infinite;
+    pointer-events: none;
+  }
+  .orbit-1 { width: 300px; height: 300px; top: 50%; left: 50%; margin: -150px 0 0 -150px; animation-duration: 20s; }
+  .orbit-2 { width: 380px; height: 380px; top: 50%; left: 50%; margin: -190px 0 0 -190px; animation-duration: 30s; animation-direction: reverse; border-color: rgba(6, 182, 212, 0.16); }
+  .orbit::after {
+    content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--blue); top: -4px; left: 50%; margin-left: -4px;
+  }
+  .orbit-2::after { background: var(--cyan); }
+  @keyframes rotate-orbit { to { transform: rotate(360deg); } }
+
+  /* Ticker */
+  .ticker {
+    background: var(--black); overflow: hidden; padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .ticker-track { display: flex; white-space: nowrap; animation: marquee 28s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 16px; padding: 0 28px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: rgba(247, 247, 242, 0.45);
+  }
+  .ticker-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* About */
+  .about-section {
+    background-color: var(--surface);
+    background-image: radial-gradient(rgba(16, 26, 53, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 6vw, 92px); align-items: center;
+  }
+  .about-pillars { display: flex; flex-direction: column; }
+  .pillar {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 20px 16px; border-radius: 12px;
+    border-bottom: 1px solid var(--light);
+    transition: padding-left 0.3s var(--ease-out), background 0.25s;
+  }
+  .pillar:last-child { border-bottom: none; }
+  .pillar:hover { padding-left: 22px; background: rgba(16, 26, 53, 0.04); }
+  .pillar-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .pillar:hover .pillar-icon { transform: scale(1.1) rotate(-5deg); }
+  .pillar-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+  .pillar-desc { font-size: 0.875rem; color: var(--gray); line-height: 1.65; }
+  .about-tagline {
+    margin-top: 28px; display: inline-block;
+    font-family: 'Manrope', sans-serif; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 900;
+    color: var(--navy); position: relative;
+  }
+  .about-tagline::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+    border-radius: 2px; transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .about-tagline.visible::after { transform: scaleX(1); }
+
+  /* Skills (Charcoal Dark Band for Rubik Contrast) */
+  .skills-section { background: var(--black); color: var(--white); }
+  .skills-section .section-label { color: var(--yellow); }
+  .skills-section .section-label .bar { background: var(--yellow); }
+  .skills-section .section-title { color: var(--white); }
+  .skills-section .section-desc  { color: rgba(247, 247, 242, 0.62); }
+  .skills-section .link-arrow    { color: var(--yellow); }
+  .section-head-row {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 20px; flex-wrap: wrap; margin-bottom: 48px;
+  }
+  .link-arrow {
+    color: var(--blue); font-weight: 700; font-size: 0.92rem;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.2s var(--ease-spring);
+  }
+  .link-arrow:hover { transform: translateX(4px); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .skill-card {
+    background: #20222A; border-radius: 14px; padding: 26px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.09); position: relative; overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), 0 16px 34px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, border-color 0.3s, background 0.3s;
+  }
+  .skill-card:hover { transform: translateY(-7px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35); border-color: rgba(255, 255, 255, 0.2); background: #262934; }
+  .skill-card-top-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    transform: scaleX(0.35); transform-origin: left; transition: transform 0.35s var(--ease-out);
+  }
+  .skill-card:hover .skill-card-top-bar { transform: scaleX(1); }
+  .skill-icon { font-size: 1.7rem; margin-bottom: 14px; display: inline-block; transition: transform 0.3s var(--ease-spring); }
+  .skill-card:hover .skill-icon { transform: scale(1.18) rotate(-6deg); }
+  .skill-name { font-size: 1rem; font-weight: 800; margin-bottom: 6px; color: var(--white); }
+  .skill-desc { font-size: 0.8125rem; color: rgba(247, 247, 242, 0.62); line-height: 1.65; }
+  .skill-level {
+    display: inline-block; margin-top: 14px; font-size: 0.6875rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+  }
+  .lv-mahir  { background: rgba(34, 197, 94, 0.16);  color: #4ade80; }
+  .lv-mid    { background: rgba(37, 99, 235, 0.22);  color: #93c5fd; }
+  .lv-pemula { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+
+  /* Team Preview (Upgraded Editorial Bento Cards) */
+  .team-section { background: var(--navy); }
+  .team-section .section-label { color: var(--cyan); }
+  .team-section .section-label .bar { background: var(--cyan); }
+  .team-section .section-title { color: var(--white); }
+  .team-section .section-desc  { color: rgba(247, 247, 242, 0.62); }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .team-card {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px; padding: 20px 18px 18px; text-align: left;
+    cursor: pointer; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18), 0 14px 28px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-spring), box-shadow 0.3s;
+  }
+  .team-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--cyan)); opacity: 0.85;
+    transition: opacity 0.25s;
+  }
+  .team-card:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+  }
+  .team-card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .avatar-wrap { position: relative; display: inline-block; }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Manrope', sans-serif; font-weight: 900; font-size: 0.98rem; color: #fff;
+    transition: transform 0.3s var(--ease-spring);
+  }
+  .team-card:hover .avatar { transform: scale(1.06) rotate(-3deg); }
+  .team-level-pill {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 4px 9px; border-radius: 999px;
+  }
+  .tl-mahir  { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+  .tl-mid    { background: rgba(37, 99, 235, 0.24); color: #93c5fd; }
+  .tl-pemula { background: rgba(250, 204, 21, 0.16); color: #fde047; }
+  .tl-docs   { background: rgba(6, 182, 212, 0.18); color: #67e8f9; }
+  .team-name { font-family: 'Manrope', sans-serif; font-size: 0.98rem; font-weight: 800; color: var(--white); margin-bottom: 2px; }
+  .team-role { font-size: 0.76rem; color: rgba(247, 247, 242, 0.56); line-height: 1.45; }
+  .team-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .team-chip {
+    font-size: 0.65rem; font-weight: 600; padding: 3px 8px; border-radius: 5px;
+    background: rgba(255, 255, 255, 0.07); color: rgba(247, 247, 242, 0.78);
+  }
+  .team-card-foot {
+    margin-top: auto; padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.74rem; color: rgba(247, 247, 242, 0.52);
+  }
+  .team-card-cta { color: var(--cyan); font-weight: 700; transition: transform 0.2s; }
+  .team-card:hover .team-card-cta { transform: translateX(3px); }
+  .btn-ghost-cyan {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.875rem; font-weight: 700;
+    color: var(--cyan); border: 1.5px solid var(--cyan); padding: 10px 22px; border-radius: 8px;
+    transition: background 0.2s, transform 0.2s var(--ease-spring);
+  }
+  .btn-ghost-cyan:hover { background: rgba(6, 182, 212, 0.12); transform: translateX(4px); }
+
+  /* Projects Preview (Warm Stone Band) */
+  .projects-section {
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(16, 26, 53, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project-card {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--light);
+    background: var(--surface); display: flex; flex-direction: column;
+    box-shadow: 0 2px 6px rgba(16, 26, 53, 0.05), 0 14px 32px rgba(16, 26, 53, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, border-color 0.3s;
+  }
+  .project-card:hover { transform: translateY(-7px); box-shadow: 0 24px 56px rgba(16, 26, 53, 0.11); border-color: transparent; }
+  .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; }
+  .project-thumb { display: flex; align-items: center; justify-content: center; min-height: 180px; position: relative; overflow: hidden; }
+  .project-card.featured .project-thumb { min-height: 260px; }
+  .thumb-rubik {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    width: 76px; height: 76px; animation: spin-thumb 14s linear infinite;
+  }
+  .thumb-rubik div { border-radius: 3px; }
+  @keyframes spin-thumb { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.06); } 100% { transform: rotate(360deg) scale(1); } }
+  .project-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+  .p-status {
+    display: inline-block; font-size: 0.6875rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; width: fit-content;
+  }
+  .s-done { background: rgba(34, 197, 94, 0.12); color: #15803d; }
+  .p-title { font-family: 'Manrope', sans-serif; font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; }
+  .p-desc  { font-size: 0.875rem; color: var(--gray); line-height: 1.7; flex: 1; margin-bottom: 18px; }
+  .p-tags  { display: flex; flex-wrap: wrap; gap: 6px; }
+  .p-tag { font-size: 0.6875rem; font-weight: 600; padding: 4px 11px; border-radius: 6px; background: rgba(37, 99, 235, 0.08); color: var(--blue); }
+
+  /* Learning Preview (Deep Teal-Navy Band) */
+  .learning-strip { background: #0E2338; color: var(--white); }
+  .learning-strip .section-label { color: var(--green); }
+  .learning-strip .section-label .bar { background: var(--green); }
+  .learning-strip .section-title { color: var(--white); }
+  .learning-strip .section-desc  { color: rgba(247, 247, 242, 0.65); }
+  .learning-strip .link-arrow    { color: var(--cyan); }
+  .learning-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .learn-card {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px;
+    padding: 24px; transition: transform 0.25s var(--ease-spring), box-shadow 0.25s, background 0.25s;
+  }
+  .learn-card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25); background: rgba(255, 255, 255, 0.08); }
+  .learn-badge {
+    display: inline-block; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+  }
+  .learn-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; color: var(--white); }
+  .learn-card p  { font-size: 0.85rem; color: rgba(247, 247, 242, 0.65); line-height: 1.65; }
+
+  /* Vision */
+  .vision-section { background: var(--navy); text-align: center; position: relative; overflow: hidden; }
+  .vision-glow {
+    position: absolute; width: 480px; height: 480px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    animation: glow-pulse 4s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes glow-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.18); } }
+  .vision-quote {
+    font-family: 'Manrope', sans-serif; font-size: clamp(1.35rem, 2.6vw, 2.2rem); font-weight: 700;
+    color: var(--white); max-width: 760px; margin: 0 auto 48px; line-height: 1.45;
+    position: relative; z-index: 1;
+  }
+  .vision-quote em { font-style: normal; color: var(--yellow); }
+  .mission-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; position: relative; z-index: 1; }
+  .mission-card {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; padding: 20px 16px; text-align: left;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-spring);
+  }
+  .mission-card:hover { background: rgba(37, 99, 235, 0.14); border-color: rgba(37, 99, 235, 0.45); transform: translateY(-6px); }
+  .mission-num  { font-family: 'Manrope', sans-serif; font-size: 1.75rem; font-weight: 900; color: var(--blue); margin-bottom: 8px; }
+  .mission-text { font-size: 0.8125rem; color: rgba(247, 247, 242, 0.65); line-height: 1.65; }
+
+  /* Contact */
+  .contact-section { background: var(--bg); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 80px); align-items: center;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 15px 18px; border-radius: 12px; border: 1px solid var(--light); background: var(--white);
+    font-size: 0.9375rem; font-weight: 600; color: var(--navy);
+    transition: border-color 0.2s, transform 0.25s var(--ease-spring), box-shadow 0.2s;
+  }
+  .contact-link:hover { border-color: var(--blue); transform: translateX(6px); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.09); }
+  .c-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-visual { display: flex; align-items: center; justify-content: center; }
+  .cv-wrap {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    width: 180px; height: 180px; animation: float-visual 6s ease-in-out infinite;
+  }
+  .cv-cell { border-radius: 8px; }
+  @keyframes float-visual { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-6deg) translateY(-12px); } }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .skills-grid  { grid-template-columns: repeat(2, 1fr); }
+    .mission-grid { grid-template-columns: repeat(3, 1fr); }
+    .learning-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: left; padding-top: 96px; }
+    .hero-right { min-height: 250px; }
+    .scene { width: 160px; height: 160px; }
+    .f-front  { transform: translateZ(80px); }
+    .f-back   { transform: rotateY(180deg) translateZ(80px); }
+    .f-left   { transform: rotateY(-90deg) translateZ(80px); }
+    .f-right  { transform: rotateY(90deg)  translateZ(80px); }
+    .f-top    { transform: rotateX(90deg)  translateZ(80px); }
+    .f-bottom { transform: rotateX(-90deg) translateZ(80px); }
+    .orbit-1 { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
+    .orbit-2 { width: 280px; height: 280px; margin: -140px 0 0 -140px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .contact-visual { display: none; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-template-columns: 1fr; }
+    .mission-grid { grid-template-columns: repeat(2, 1fr); }
+    .learning-cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .team-grid   { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mission-grid { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cur-dot"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-cube" aria-hidden="true">
+      <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+      <span class="lc4"></span><span class="lc5"></span><span class="lc6"></span>
+      <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+    </div>
+    KUBIKA
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="learning.html">Learning</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-nav">Get In Touch</a>
+  <button class="hamburger" id="ham" aria-label="Buka menu navigasi" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-nav" id="mob-nav">
+  <a href="index.html" class="active">Home</a>
+  <a href="about.html">About</a>
+  <a href="team.html">Team</a>
+  <a href="projects.html">Projects</a>
+  <a href="learning.html">Learning</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-mesh"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      Digital Development Team
+      <span class="eyebrow-dot"></span>
+    </div>
+    <h1 class="hero-title">
+      We <span class="accent">Learn</span>.<br>
+      We Build.<br>
+      We Grow.
+    </h1>
+    <p class="hero-desc">
+      KUBIKA adalah tim mahasiswa yang belajar bersama, membangun produk digital nyata, dan saling mendorong untuk berkembang — satu proyek dalam satu waktu.
+    </p>
+    <div class="hero-cta">
+      <a href="projects.html" class="btn-primary">Explore Our Work</a>
+      <a href="team.html" class="btn-outline">Meet The Team →</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num" data-count="20">20</div>
+        <div class="stat-label">Team Members</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="8">8+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div>
+        <div class="stat-num" data-count="5">5+</div>
+        <div class="stat-label">Skill Domains</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="orbit orbit-1"></div>
+    <div class="orbit orbit-2"></div>
+    <div class="scene" title="Klik dan geser untuk memutar kubus">
+      <div class="rubik-3d" id="rubik3d">
+        <div class="face f-front">
+          <div class="cell" style="background:var(--red)"></div><div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:var(--green)"></div>
+          <div class="cell" style="background:var(--blue)"></div><div class="cell" style="background:rgba(247,247,242,.2)"></div><div class="cell" style="background:var(--cyan)"></div>
+          <div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:var(--red)"></div><div class="cell" style="background:var(--blue)"></div>
+        </div>
+        <div class="face f-back">
+          <div class="cell" style="background:var(--cyan)"></div><div class="cell" style="background:var(--red)"></div><div class="cell" style="background:var(--yellow)"></div>
+          <div class="cell" style="background:var(--green)"></div><div class="cell" style="background:rgba(247,247,242,.2)"></div><div class="cell" style="background:var(--red)"></div>
+          <div class="cell" style="background:var(--blue)"></div><div class="cell" style="background:var(--cyan)"></div><div class="cell" style="background:var(--green)"></div>
+        </div>
+        <div class="face f-left">
+          <div class="cell" style="background:var(--green)"></div><div class="cell" style="background:var(--blue)"></div><div class="cell" style="background:var(--red)"></div>
+          <div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:rgba(247,247,242,.2)"></div><div class="cell" style="background:var(--green)"></div>
+          <div class="cell" style="background:var(--red)"></div><div class="cell" style="background:var(--cyan)"></div><div class="cell" style="background:var(--yellow)"></div>
+        </div>
+        <div class="face f-right">
+          <div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:var(--green)"></div><div class="cell" style="background:var(--cyan)"></div>
+          <div class="cell" style="background:var(--red)"></div><div class="cell" style="background:rgba(247,247,242,.2)"></div><div class="cell" style="background:var(--blue)"></div>
+          <div class="cell" style="background:var(--cyan)"></div><div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:var(--red)"></div>
+        </div>
+        <div class="face f-top">
+          <div class="cell" style="background:var(--blue)"></div><div class="cell" style="background:var(--cyan)"></div><div class="cell" style="background:var(--yellow)"></div>
+          <div class="cell" style="background:var(--red)"></div><div class="cell" style="background:rgba(247,247,242,.2)"></div><div class="cell" style="background:var(--green)"></div>
+          <div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:var(--blue)"></div><div class="cell" style="background:var(--red)"></div>
+        </div>
+        <div class="face f-bottom">
+          <div class="cell" style="background:var(--red)"></div><div class="cell" style="background:var(--green)"></div><div class="cell" style="background:var(--blue)"></div>
+          <div class="cell" style="background:var(--cyan)"></div><div class="cell" style="background:rgba(247,247,242,.2)"></div><div class="cell" style="background:var(--red)"></div>
+          <div class="cell" style="background:var(--green)"></div><div class="cell" style="background:var(--yellow)"></div><div class="cell" style="background:var(--cyan)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Frontend Dev <span class="ticker-dot" style="background:var(--red)"></span></span>
+    <span class="ticker-item">Laravel <span class="ticker-dot" style="background:var(--red)"></span></span>
+    <span class="ticker-item">UI/UX Design <span class="ticker-dot" style="background:var(--cyan)"></span></span>
+    <span class="ticker-item">Backend Dev <span class="ticker-dot" style="background:var(--blue)"></span></span>
+    <span class="ticker-item">Figma <span class="ticker-dot" style="background:var(--cyan)"></span></span>
+    <span class="ticker-item">Graphic Design <span class="ticker-dot" style="background:var(--yellow)"></span></span>
+    <span class="ticker-item">Video Editing <span class="ticker-dot" style="background:var(--green)"></span></span>
+    <span class="ticker-item">Git &amp; GitHub <span class="ticker-dot" style="background:var(--gray)"></span></span>
+    <span class="ticker-item">MySQL <span class="ticker-dot" style="background:var(--blue)"></span></span>
+    <span class="ticker-item">Dokumentasi <span class="ticker-dot" style="background:var(--red)"></span></span>
+    <span class="ticker-item">Frontend Dev <span class="ticker-dot" style="background:var(--red)"></span></span>
+    <span class="ticker-item">Laravel <span class="ticker-dot" style="background:var(--red)"></span></span>
+    <span class="ticker-item">UI/UX Design <span class="ticker-dot" style="background:var(--cyan)"></span></span>
+    <span class="ticker-item">Backend Dev <span class="ticker-dot" style="background:var(--blue)"></span></span>
+    <span class="ticker-item">Figma <span class="ticker-dot" style="background:var(--cyan)"></span></span>
+    <span class="ticker-item">Graphic Design <span class="ticker-dot" style="background:var(--yellow)"></span></span>
+    <span class="ticker-item">Video Editing <span class="ticker-dot" style="background:var(--green)"></span></span>
+    <span class="ticker-item">Git &amp; GitHub <span class="ticker-dot" style="background:var(--gray)"></span></span>
+    <span class="ticker-item">MySQL <span class="ticker-dot" style="background:var(--blue)"></span></span>
+    <span class="ticker-item">Dokumentasi <span class="ticker-dot" style="background:var(--red)"></span></span>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section class="about-section section-pad" id="about">
+  <div class="container about-grid">
+    <div data-reveal="left">
+      <div class="section-label"><span class="bar"></span>Who We Are</div>
+      <h2 class="section-title">Tim pengembang digital yang terus belajar dan tumbuh</h2>
+      <p class="section-desc">KUBIKA bukan sekadar tim — kami adalah ruang belajar bersama. Setiap anggota membawa keunikan skill-nya masing-masing, dan kami percaya kolaborasi adalah kunci menciptakan produk digital yang bermakna.</p>
+      <div class="about-tagline" id="about-tagline">Different Skills, One Creation.</div>
+      <div style="margin-top:28px;">
+        <a href="about.html" class="link-arrow">Pelajari Cerita &amp; Visi KUBIKA →</a>
+      </div>
+    </div>
+    <div class="about-pillars" data-reveal="right" data-stagger>
+      <div class="pillar">
+        <div class="pillar-icon" style="background:rgba(37,99,235,.1);color:var(--blue)"><i data-lucide="code-2"></i></div>
+        <div>
+          <div class="pillar-title">Belajar dari Proyek Nyata</div>
+          <div class="pillar-desc">Setiap skill diasah melalui pengerjaan proyek nyata yang memberi dampak dan pengalaman konkret.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon" style="background:rgba(6,182,212,.1);color:var(--cyan)"><i data-lucide="users"></i></div>
+        <div>
+          <div class="pillar-title">Kolaborasi Lintas Skill</div>
+          <div class="pillar-desc">20 anggota dengan latar belakang berbeda saling melengkapi — dari developer, desainer, hingga dokumentator.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon" style="background:rgba(250,204,21,.15);color:#a16207"><i data-lucide="award"></i></div>
+        <div>
+          <div class="pillar-title">Portofolio yang Berkembang</div>
+          <div class="pillar-desc">Setiap proyek yang dikerjakan menjadi bukti nyata kemampuan tim dan fondasi karier digital yang lebih kuat.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon" style="background:rgba(34,197,94,.1);color:#15803d"><i data-lucide="rocket"></i></div>
+        <div>
+          <div class="pillar-title">Tumbuh Bersama</div>
+          <div class="pillar-desc">Sharing knowledge, peer review, dan mentoring internal menjadi budaya KUBIKA sehari-hari.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SKILLS ══════════════ -->
+<section class="skills-section section-pad" id="skills">
+  <div class="container">
+    <div class="section-head-row" data-reveal>
+      <div>
+        <div class="section-label"><span class="bar"></span>What We Can Do</div>
+        <h2 class="section-title">Kapabilitas Tim KUBIKA</h2>
+        <p class="section-desc">Kombinasi skill yang kami miliki — jujur dan sesuai tingkat kemampuan anggota saat ini.</p>
+      </div>
+      <a href="team.html" class="link-arrow">Lihat Detail Anggota →</a>
+    </div>
+    <div class="skills-grid" data-stagger>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--blue)"></div><span class="skill-icon" style="color:var(--blue)"><i data-lucide="code-2"></i></span><div class="skill-name">Frontend Dev</div><div class="skill-desc">HTML, CSS, JavaScript. Sebagian anggota mahir, sebagian terus berkembang.</div><span class="skill-level lv-mahir">Mahir tersedia</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--green)"></div><span class="skill-icon" style="color:var(--green)"><i data-lucide="settings"></i></span><div class="skill-name">Backend Dev</div><div class="skill-desc">PHP &amp; Laravel. Dikuasai beberapa anggota dengan pengalaman proyek nyata.</div><span class="skill-level lv-mid">Menengah–Mahir</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--cyan)"></div><span class="skill-icon" style="color:var(--cyan)"><i data-lucide="palette"></i></span><div class="skill-name">UI/UX &amp; Design</div><div class="skill-desc">Figma, Canva, dan graphic design untuk antarmuka dan materi visual.</div><span class="skill-level lv-mid">Menengah</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--red)"></div><span class="skill-icon" style="color:var(--red)"><i data-lucide="database"></i></span><div class="skill-name">Database</div><div class="skill-desc">MySQL, manajemen data, dan perancangan struktur database web.</div><span class="skill-level lv-mid">Menengah</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--yellow)"></div><span class="skill-icon" style="color:#b45309"><i data-lucide="clapperboard"></i></span><div class="skill-name">Video Editing</div><div class="skill-desc">CapCut, Premiere Pro, After Effects untuk kebutuhan media tim.</div><span class="skill-level lv-pemula">Pemula–Mahir</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--navy)"></div><span class="skill-icon" style="color:var(--navy)"><i data-lucide="file-text"></i></span><div class="skill-name">Documentation</div><div class="skill-desc">Penulisan dokumen teknis, copywriting, dan dokumentasi proses.</div><span class="skill-level lv-pemula">Pemula–Menengah</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--green)"></div><span class="skill-icon" style="color:var(--green)"><i data-lucide="git-branch"></i></span><div class="skill-name">Version Control</div><div class="skill-desc">Git &amp; GitHub — alat kolaborasi kode yang aktif digunakan tim.</div><span class="skill-level lv-mid">Menengah</span></div>
+      <div class="skill-card"><div class="skill-card-top-bar" style="background:var(--cyan)"></div><span class="skill-icon" style="color:var(--cyan)"><i data-lucide="users"></i></span><div class="skill-name">Kolaborasi Tim</div><div class="skill-desc">Komunikasi, kepemimpinan, dan kerja tim lintas kemampuan.</div><span class="skill-level lv-mahir">Aktif dikembangkan</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TEAM PREVIEW ══════════════ -->
+<section class="team-section section-pad" id="team">
+  <div class="container">
+    <div class="section-head-row" data-reveal>
+      <div>
+        <div class="section-label"><span class="bar"></span>The People</div>
+        <h2 class="section-title">Tim KUBIKA</h2>
+        <p class="section-desc">20 individu dengan skill beragam. Klik anggota mana saja untuk melihat detail portofolio.</p>
+      </div>
+      <a href="team.html" class="btn-ghost-cyan">Lihat Semua →</a>
+    </div>
+    <div class="team-grid" id="team-grid" data-stagger></div>
+  </div>
+</section>
+
+<!-- ══════════════ PROJECTS PREVIEW ══════════════ -->
+<section class="projects-section section-pad" id="projects">
+  <div class="container">
+    <div class="section-head-row" data-reveal>
+      <div>
+        <div class="section-label"><span class="bar"></span>Our Work</div>
+        <h2 class="section-title">Proyek KUBIKA</h2>
+        <p class="section-desc">Setiap proyek adalah bukti nyata dari proses belajar dan kolaborasi tim.</p>
+      </div>
+      <a href="projects.html" class="link-arrow">Lihat Semua Proyek →</a>
+    </div>
+    <div class="projects-grid" data-stagger>
+      <div class="project-card featured">
+        <div class="project-thumb" style="background:#151f3a">
+          <div class="thumb-rubik">
+            <div style="background:var(--red)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--blue)"></div><div style="background:rgba(255,255,255,.15)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:var(--red)"></div><div style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="p-status s-done">Completed</span>
+          <div class="p-title">Web Makanan + Midtrans</div>
+          <div class="p-desc">Platform pemesanan makanan dengan integrasi payment gateway Midtrans. Mencakup manajemen menu, keranjang belanja, dan sistem pembayaran online lengkap.</div>
+          <div class="p-tags"><span class="p-tag">Laravel</span><span class="p-tag">Midtrans</span><span class="p-tag">MySQL</span><span class="p-tag">PHP</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background:#0f2a4a;min-height:160px">
+          <div class="thumb-rubik" style="width:60px;height:60px">
+            <div style="background:var(--cyan)"></div><div style="background:var(--blue)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--blue)"></div><div style="background:rgba(255,255,255,.15)"></div><div style="background:var(--cyan)"></div>
+            <div style="background:var(--blue)"></div><div style="background:var(--cyan)"></div><div style="background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="p-status s-done">Completed</span>
+          <div class="p-title">Smart Parking IoT</div>
+          <div class="p-desc">Sistem parkir cerdas berbasis IoT dengan sensor dan antarmuka web real-time.</div>
+          <div class="p-tags"><span class="p-tag">IoT</span><span class="p-tag">JavaScript</span><span class="p-tag">Laravel</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb" style="background:#0f2d1a;min-height:160px">
+          <div class="thumb-rubik" style="width:60px;height:60px">
+            <div style="background:var(--green)"></div><div style="background:var(--yellow)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:rgba(255,255,255,.15)"></div><div style="background:var(--green)"></div>
+            <div style="background:var(--yellow)"></div><div style="background:var(--green)"></div><div style="background:var(--yellow)"></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <span class="p-status s-done">Completed</span>
+          <div class="p-title">Web Sewa Mobil</div>
+          <div class="p-desc">Platform penyewaan kendaraan dengan sistem booking, manajemen armada, dan antarmuka yang bersih.</div>
+          <div class="p-tags"><span class="p-tag">PHP</span><span class="p-tag">MySQL</span><span class="p-tag">CSS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ LEARNING PREVIEW ══════════════ -->
+<section class="learning-strip section-pad" id="learning">
+  <div class="container">
+    <div class="section-head-row" data-reveal>
+      <div>
+        <div class="section-label"><span class="bar"></span>Learning Space</div>
+        <h2 class="section-title">Belajar &amp; Berkembang Bersama</h2>
+        <p class="section-desc">KUBIKA mendokumentasikan proses belajar, mini-project, dan sesi berbagi pengetahuan antaranggota.</p>
+      </div>
+      <a href="learning.html" class="link-arrow">Buka Ruang Belajar →</a>
+    </div>
+    <div class="learning-cards" data-stagger>
+      <div class="learn-card">
+        <span class="learn-badge" style="background:rgba(37,99,235,.1);color:var(--blue)">Track Fundamental</span>
+        <h3>HTML, CSS &amp; JavaScript</h3>
+        <p>Fondasi antarmuka web modern untuk anggota pemula hingga menengah melalui latihan terstruktur.</p>
+      </div>
+      <div class="learn-card">
+        <span class="learn-badge" style="background:rgba(34,197,94,.12);color:#15803d">Sharing Session</span>
+        <h3>Git, GitHub &amp; Laravel</h3>
+        <p>Kolaborasi kode dengan branch &amp; pull request serta pengembangan backend bertahap bersama mentor internal.</p>
+      </div>
+      <div class="learn-card">
+        <span class="learn-badge" style="background:rgba(6,182,212,.12);color:#0e7490">Mini Projects</span>
+        <h3>UI/UX, Figma &amp; Dokumentasi</h3>
+        <p>Latihan merancang wireframe, aset desain, dan dokumentasi proyek agar tim siap bekerja profesional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VISION ══════════════ -->
+<section class="vision-section section-pad" id="vision">
+  <div class="container">
+    <div class="vision-glow"></div>
+    <div class="section-label" style="color:var(--cyan);justify-content:center;margin-bottom:24px;" data-reveal>
+      <span class="bar" style="background:var(--cyan)"></span>
+      Our Vision
+    </div>
+    <p class="vision-quote" data-reveal>
+      "Menjadi tim yang terus <em>belajar</em>, berkembang, dan <em>berkolaborasi</em> dalam menciptakan karya digital yang berkualitas serta bermanfaat."
+    </p>
+    <div class="mission-grid" data-stagger>
+      <div class="mission-card"><div class="mission-num">01</div><div class="mission-text">Belajar dan meningkatkan kemampuan melalui proyek nyata.</div></div>
+      <div class="mission-card"><div class="mission-num">02</div><div class="mission-text">Saling berbagi pengetahuan dan membantu anggota berkembang.</div></div>
+      <div class="mission-card"><div class="mission-num">03</div><div class="mission-text">Membangun portofolio sebagai bukti kemampuan dan pengalaman.</div></div>
+      <div class="mission-card"><div class="mission-num">04</div><div class="mission-text">Membiasakan diri bekerja secara profesional dan bertanggung jawab.</div></div>
+      <div class="mission-card"><div class="mission-num">05</div><div class="mission-text">Mengembangkan kemampuan menjadi peluang karier dan bisnis.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="contact-section section-pad" id="contact">
+  <div class="container contact-grid">
+    <div data-reveal="left">
+      <div class="section-label"><span class="bar"></span>Get In Touch</div>
+      <h2 class="section-title">Ingin berkolaborasi atau tahu lebih lanjut?</h2>
+      <p class="section-desc">Kami terbuka untuk kolaborasi, proyek bersama, atau sekadar sharing knowledge. Hubungi kami lewat halaman kontak atau kanal berikut.</p>
+      <div class="contact-links">
+        <a href="contact.html" class="contact-link">
+          <div class="c-icon" style="background:rgba(37,99,235,.1);color:var(--blue)"><i data-lucide="mail"></i></div>
+          Email Resmi — Segera Hadir (Placeholder)
+        </a>
+        <a href="contact.html" class="contact-link">
+          <div class="c-icon" style="background:rgba(239,68,68,.1);color:var(--red)"><i class="bi bi-instagram" aria-hidden="true"></i></div>
+          Instagram (@kubika.dev) — Segera Hadir
+        </a>
+        <a href="contact.html" class="contact-link">
+          <div class="c-icon" style="background:rgba(23,23,23,.08);color:var(--black)"><i class="bi bi-github" aria-hidden="true"></i></div>
+          GitHub (kubika-team) — Segera Hadir
+        </a>
+      </div>
+    </div>
+    <div class="contact-visual" data-reveal="right" aria-hidden="true">
+      <div class="cv-wrap">
+        <div class="cv-cell" style="background:var(--red)"></div>
+        <div class="cv-cell" style="background:var(--yellow)"></div>
+        <div class="cv-cell" style="background:var(--green)"></div>
+        <div class="cv-cell" style="background:var(--navy)"></div>
+        <div class="cv-cell" style="background:var(--blue)"></div>
+        <div class="cv-cell" style="background:var(--cyan)"></div>
+        <div class="cv-cell" style="background:var(--yellow)"></div>
+        <div class="cv-cell" style="background:var(--red)"></div>
+        <div class="cv-cell" style="background:var(--green)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="logo-cube" style="width:24px;height:24px;" aria-hidden="true">
+            <span class="lc1"></span><span class="lc2"></span><span class="lc3"></span>
+            <span class="lc4"></span><span style="background:rgba(247,247,242,.25)"></span><span class="lc6"></span>
+            <span class="lc7"></span><span class="lc8"></span><span class="lc9"></span>
+          </div>
+          KUBIKA
+        </div>
+        <p class="footer-tagline">Digital Development Team — Different Skills, One Creation.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="team.html">Team</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Work</h4>
+          <ul>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="learning.html">Learning</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="contact.html">Instagram</a></li>
+            <li><a href="contact.html">GitHub</a></li>
+            <li><a href="contact.html">Email</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KUBIKA. All rights reserved.</span>
+      <span style="color:rgba(247,247,242,.3)">Different Skills, One Creation.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="back-top" aria-label="Kembali ke atas"><i data-lucide="arrow-up"></i></button>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="assets/js/team-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  // Floating particles
+  const container = document.getElementById('particles');
+  const COLORS = ['#EF4444', '#FACC15', '#22C55E', '#2563EB', '#06B6D4'];
+  if (container) {
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 4 + Math.random() * 9;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random() * 100}%;
+        background:${COLORS[i % COLORS.length]};
+        border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+        animation-duration:${12 + Math.random() * 18}s;
+        animation-delay:${-Math.random() * 18}s;
+      `;
+      container.appendChild(p);
+    }
+  }
+
+  // Team preview grid — links directly to member modal
+  const AVATAR_COLORS = ['#EF4444', '#2563EB', '#22C55E', '#06B6D4', '#a16207', '#171717', '#0e7490'];
+  function avatarColor(name) {
+    let h = 0;
+    for (const c of name) h = c.charCodeAt(0) + ((h << 5) - h);
+    return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
+  }
+  function initials(name) {
+    return name.replace(/\(.*?\)/, '').trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  }
+  const tgrid = document.getElementById('team-grid');
+  function levelBadge(m) {
+    if (m.tags.includes('mahir'))    return { label: 'Mahir', cls: 'tl-mahir', accent: '#22C55E' };
+    if (m.tags.includes('menengah')) return { label: 'Menengah', cls: 'tl-mid', accent: '#2563EB' };
+    if (m.tags.includes('pemula'))   return { label: 'Pemula', cls: 'tl-pemula', accent: '#FACC15' };
+    return { label: 'Dokumentasi', cls: 'tl-docs', accent: '#06B6D4' };
+  }
+  if (tgrid && window.KUBIKA_MEMBERS) {
+    window.KUBIKA_MEMBERS.forEach((m, i) => {
+      const lv = levelBadge(m);
+      const topSkills = m.skills.filter(s => s.level !== 'Belum Pernah').slice(0, 3).map(s => s.name);
+      if (topSkills.length === 0 && m.otherSkills.length) {
+        topSkills.push(...m.otherSkills.slice(0, 2).map(s => s.name));
+      }
+      const card = document.createElement('a');
+      card.href = `team.html?member=${m.id}`;
+      card.className = 'team-card';
+      card.style.setProperty('--card-accent', lv.accent);
+      card.style.transitionDelay = (i * 0.03) + 's';
+      card.innerHTML = `
+        <div class="team-card-top">
+          <div class="avatar-wrap">
+            <div class="avatar" style="background:${avatarColor(m.name)}">${initials(m.name)}</div>
+          </div>
+          <span class="team-level-pill ${lv.cls}">${lv.label}</span>
+        </div>
+        <div>
+          <div class="team-name">${m.name}</div>
+          <div class="team-role">${m.role}</div>
+        </div>
+        <div class="team-chips">
+          ${topSkills.map(sk => `<span class="team-chip">${sk}</span>`).join('')}
+        </div>
+        <div class="team-card-foot">
+          <span>${m.projects.length ? `${m.projects.length} Proyek` : 'Proses Belajar'}</span>
+          <span class="team-card-cta">Profil →</span>
+        </div>
+      `;
+      tgrid.appendChild(card);
+    });
+  }
+
+  // About tagline underline
+  const taglineEl = document.getElementById('about-tagline');
+  if (taglineEl && 'IntersectionObserver' in window) {
+    const tagObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        taglineEl.classList.add('visible');
+        tagObs.disconnect();
+      }
+    }, { threshold: 0.7 });
+    tagObs.observe(taglineEl);
+  }
+
+  // Rubik interactive drag (mouse + touch)
+  const rubik = document.getElementById('rubik3d');
+  let dragging = false, startX = 0, startY = 0, rotX = -20, rotY = 30;
+  function startDrag(x, y) {
+    dragging = true; startX = x; startY = y;
+    rubik.style.animation = 'none';
+  }
+  function moveDrag(x, y) {
+    if (!dragging) return;
+    rotY += (x - startX) * 0.55;
+    rotX -= (y - startY) * 0.55;
+    rubik.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    startX = x; startY = y;
+  }
+  if (rubik) {
+    rubik.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => { dragging = false; });
+    rubik.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (dragging && e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchend', () => { dragging = false; });
+  }
+})();
+</script>
+</body>
+</html>
