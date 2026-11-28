@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#101A35"/>
-  <rect x="11" y="11" width="12" height="12" rx="2.5" fill="#EF4444"/>
-  <rect x="26" y="11" width="12" height="12" rx="2.5" fill="#FACC15"/>
-  <rect x="41" y="11" width="12" height="12" rx="2.5" fill="#22C55E"/>
-  <rect x="11" y="26" width="12" height="12" rx="2.5" fill="#2563EB"/>
-  <rect x="26" y="26" width="12" height="12" rx="2.5" fill="#F7F7F2"/>
-  <rect x="41" y="26" width="12" height="12" rx="2.5" fill="#06B6D4"/>
-  <rect x="11" y="41" width="12" height="12" rx="2.5" fill="#FACC15"/>
-  <rect x="26" y="41" width="12" height="12" rx="2.5" fill="#22C55E"/>
-  <rect x="41" y="41" width="12" height="12" rx="2.5" fill="#EF4444"/>
+  <!-- Row 1: Red, Orange, Yellow -->
+  <rect x="10" y="10" width="13" height="13" rx="3" fill="#EF4444"/>
+  <rect x="25.5" y="10" width="13" height="13" rx="3" fill="#F97316"/>
+  <rect x="41" y="10" width="13" height="13" rx="3" fill="#FACC15"/>
+  <!-- Row 2: Green, White, Blue -->
+  <rect x="10" y="25.5" width="13" height="13" rx="3" fill="#22C55E"/>
+  <rect x="25.5" y="25.5" width="13" height="13" rx="3" fill="#FFFFFF"/>
+  <rect x="41" y="25.5" width="13" height="13" rx="3" fill="#2563EB"/>
+  <!-- Row 3: Deep Orange, Purple, Cyan -->
+  <rect x="10" y="41" width="13" height="13" rx="3" fill="#EA580C"/>
+  <rect x="25.5" y="41" width="13" height="13" rx="3" fill="#9333EA"/>
+  <rect x="41" y="41" width="13" height="13" rx="3" fill="#06B6D4"/>
 </svg>
